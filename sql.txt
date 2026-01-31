@@ -1,0 +1,44 @@
+create extension if not exists "uuid-ossp";
+
+create table customers (
+  id uuid primary key default uuid_generate_v4(),
+  full_name text not null,
+  email text not null unique,
+  phone text not null,
+  created_at timestamp default now()
+);
+
+create table orders (
+  id uuid primary key default uuid_generate_v4(),
+  product_name text not null,
+  quantity int not null,
+  price numeric not null,
+  order_status text default 'pending',
+  customer_id uuid not null,
+  created_at timestamp default now(),
+  constraint fk_customer
+    foreign key (customer_id)
+    references customers(id)
+    on delete cascade
+);
+
+
+insert into customers (full_name, email, phone)
+values ('Saima Zaki', 'saia@gmail.com', '9876543210');
+
+select * from customers;
+
+insert into orders (product_name, quantity, price, customer_id)
+values (
+  'Laptop',
+  2,
+  55000,
+  '82597cd4-981f-460d-be07-bfa8eadd59a6'
+);
+
+select * from orders
+
+update orders
+set quantity = 3,
+    order_status = 'completed'
+where id = 'c0250260-1e3d-4c0b-82ef-6ea17d38c960';
